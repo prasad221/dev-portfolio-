@@ -245,9 +245,9 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
       <h1>Python developer building <em>AI automation</em> and backends.</h1>
       <p class="lead">I'm <b>Prasad</b>. I work on the <b>Apple Maps project</b> at Infosys, building automation and AI-assisted tools, and I ship side projects end to end: bots, APIs, and data tools.</p>
       <div class="cta">
-        <a class="btn btn-primary" href="Prasad_Gollu_Resume.docx" download="Prasad_Gollu_Resume.docx"><i data-lucide="download"></i> Download resume</a>
+        <a class="btn btn-primary" data-resume href="Prasad_Gollu_Resume.pdf" download="Prasad_Gollu_Resume.pdf"><i data-lucide="download"></i> Download resume</a>
         <a href="#projects" class="btn btn-ghost">View projects <i data-lucide="arrow-right"></i></a>
-        <a href="resume/resume.html" target="_blank" rel="noopener" class="btn btn-ghost"><i data-lucide="file-text"></i> View as PDF</a>
+        <a href="resume/resume.html" target="_blank" rel="noopener" class="btn btn-ghost"><i data-lucide="file-text"></i> View resume</a>
         <a href="mailto:golluprasad97@gmail.com" class="btn btn-ghost"><i data-lucide="mail"></i> Email me</a>
       </div>
       <div class="social"><i data-lucide="map-pin"></i> Visakhapatnam, India <span style="opacity:.4">·</span> <a href="https://github.com/prasad221" target="_blank" rel="noopener" style="text-decoration:underline;text-underline-offset:3px">github.com/prasad221</a></div>
@@ -364,7 +364,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
     <div class="cta">
       <a class="btn btn-primary" href="mailto:golluprasad97@gmail.com"><i data-lucide="mail"></i> golluprasad97@gmail.com</a>
       <a class="btn btn-ghost" href="https://github.com/prasad221" target="_blank" rel="noopener"><i data-lucide="github"></i> GitHub</a>
-      <a class="btn btn-ghost" href="Prasad_Gollu_Resume.docx" download="Prasad_Gollu_Resume.docx"><i data-lucide="download"></i> Download resume</a>
+      <a class="btn btn-ghost" data-resume href="Prasad_Gollu_Resume.pdf" download="Prasad_Gollu_Resume.pdf"><i data-lucide="download"></i> Download resume</a>
     </div>
   </div>
 </div></section>
@@ -503,6 +503,14 @@ function ago(d){ const days=Math.floor((Date.now()-new Date(d))/864e5); return d
 
 // 6. Resume: print to PDF
 
+
+// Resume: download the PDF if it exists, otherwise open the resume page and print to PDF
+$$('[data-resume]').forEach(a=>a.addEventListener('click',async e=>{
+  e.preventDefault();
+  try{ const r=await fetch('Prasad_Gollu_Resume.pdf',{method:'HEAD'}); if(!r.ok) throw 0;
+    const l=document.createElement('a'); l.href='Prasad_Gollu_Resume.pdf'; l.download='Prasad_Gollu_Resume.pdf'; document.body.appendChild(l); l.click(); l.remove(); }
+  catch(_){ window.open('resume/resume.html?print=1','_blank','noopener'); }
+}));
 </script>
 </body>
 </html>
