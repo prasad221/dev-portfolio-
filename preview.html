@@ -195,9 +195,9 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid #60a5
         <span class="text-xs text-slate-400 flex items-center gap-1">Details <i data-lucide="arrow-up-right" class="w-4 h-4"></i></span>
       </div>
       <h3 class="text-xl font-bold text-white mt-4">TrainBot</h3>
-      <p class="text-sm text-slate-400 mt-2 leading-relaxed">A chatbot for live train status, ETAs, and PNR checks, with alerts when seats open up.</p>
-      <ul class="text-xs text-slate-400 mt-3 space-y-1"><li>• Live running status and delay updates</li><li>• Cached lookups for fast replies</li><li>• Push alerts on availability changes</li></ul>
-      <div class="flex flex-wrap gap-1.5 mt-4"><span class="chip">Python</span><span class="chip">FastAPI</span><span class="chip">Redis</span><span class="chip">Telegram</span></div>
+      <p class="text-sm text-slate-400 mt-2 leading-relaxed">A Telegram bot that checks IRCTC seat availability for any route you send it, and alerts you when seats or RAC open up.</p>
+      <ul class="text-xs text-slate-400 mt-3 space-y-1"><li>• Route, train, class, and quota queries</li><li>• Concurrent checks with a thread pool</li><li>• Alerts only when status changes</li></ul>
+      <div class="flex flex-wrap gap-1.5 mt-4"><span class="chip">Python</span><span class="chip">Telegram Bot API</span><span class="chip">Threading</span><span class="chip">systemd</span></div>
     </article>
 
     <!-- WhatsApp -->
@@ -207,9 +207,9 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid #60a5
         <span class="text-xs text-slate-400 flex items-center gap-1">Details <i data-lucide="arrow-up-right" class="w-4 h-4"></i></span>
       </div>
       <h3 class="text-xl font-bold text-white mt-4">WhatsApp AI Automation</h3>
-      <p class="text-sm text-slate-400 mt-2 leading-relaxed">A webhook-driven assistant that answers messages with an LLM and sends scheduled updates.</p>
-      <ul class="text-xs text-slate-400 mt-3 space-y-1"><li>• Verified webhook pipeline</li><li>• Context-aware AI replies</li><li>• Scheduled reminders and reports</li></ul>
-      <div class="flex flex-wrap gap-1.5 mt-4"><span class="chip">Python</span><span class="chip">WhatsApp API</span><span class="chip">LLM</span><span class="chip">PostgreSQL</span></div>
+      <p class="text-sm text-slate-400 mt-2 leading-relaxed">A WhatsApp assistant that replies in my style using an LLM, with memory, voice and image handling, and scheduled messages.</p>
+      <ul class="text-xs text-slate-400 mt-3 space-y-1"><li>• Style-matched replies with retrieval memory</li><li>• Voice notes (Whisper) and image handling</li><li>• Scheduler, auto status, and backups</li></ul>
+      <div class="flex flex-wrap gap-1.5 mt-4"><span class="chip">Node.js</span><span class="chip">Flask</span><span class="chip">Groq LLM</span><span class="chip">ChromaDB</span><span class="chip">Redis</span></div>
     </article>
 
     <!-- Money Guardian -->
@@ -219,9 +219,9 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid #60a5
         <span class="text-xs text-slate-400 flex items-center gap-1">Details <i data-lucide="arrow-up-right" class="w-4 h-4"></i></span>
       </div>
       <h3 class="text-xl font-bold text-white mt-4">Money Guardian</h3>
-      <p class="text-sm text-slate-400 mt-2 leading-relaxed">A personal finance app that categorizes spending, flags unusual expenses, and tracks subscriptions.</p>
-      <ul class="text-xs text-slate-400 mt-3 space-y-1"><li>• Auto-categorized transactions</li><li>• Overspending and anomaly alerts</li><li>• Recurring bill reminders</li></ul>
-      <div class="flex flex-wrap gap-1.5 mt-4"><span class="chip">Python</span><span class="chip">Next.js</span><span class="chip">ML</span><span class="chip">PostgreSQL</span></div>
+      <p class="text-sm text-slate-400 mt-2 leading-relaxed">An Android personal finance app built with Kotlin and Jetpack Compose. Currently in progress.</p>
+      <ul class="text-xs text-slate-400 mt-3 space-y-1"><li>• Material 3 Compose UI foundation</li><li>• Planned: expense tracking and categories</li><li>• Planned: overspending and bill alerts</li></ul>
+      <div class="flex flex-wrap gap-1.5 mt-4"><span class="chip">Kotlin</span><span class="chip">Jetpack Compose</span><span class="chip">Material 3</span><span class="chip">Android</span></div>
     </article>
 
     <!-- Algo trading -->
@@ -358,23 +358,24 @@ document.getElementById('theme').onclick=()=>{ const h=document.documentElement;
   document.body.classList.toggle('bg-slate-950',dark); };
 
 
+const G='https://github.com/prasad221/';
 const P={
- trainbot:{t:'TrainBot',i:'train-front',d:'A chatbot that gives live train status, ETAs, and PNR checks, and alerts you when seats open up.',
-  f:['Live running status and delay updates','Station-wise ETA queries','PNR status checks','Push alerts on seat availability changes'],
-  w:['User sends a train number or PNR to the bot','Backend fetches and parses the latest status','Redis cache serves repeated lookups quickly','Alerts are pushed when availability changes'],
-  k:['Python','FastAPI','Redis','Telegram','AsyncIO'],g:''},
- whatsapp:{t:'WhatsApp AI Automation',i:'message-circle',d:'A webhook-driven assistant that answers WhatsApp messages with an LLM and sends scheduled updates.',
-  f:['Verified webhook pipeline','Context-aware AI replies','Scheduled reminders and reports','Message history stored in PostgreSQL'],
-  w:['WhatsApp Cloud API sends an incoming message to the webhook','Signature is verified and the message is queued','LLM generates a reply using conversation context','Reply is sent back; scheduled jobs send reminders'],
-  k:['Python','WhatsApp Cloud API','LLM','PostgreSQL','FastAPI'],g:''},
- money:{t:'Money Guardian',i:'shield-check',d:'A personal finance app that categorizes spending, flags unusual expenses, and tracks subscriptions.',
-  f:['Auto-categorized transactions','Overspending and anomaly alerts','Recurring bill reminders','Monthly spending overview'],
-  w:['Transactions are added manually or imported','A classifier assigns a category to each one','Spending is compared with the historical baseline','Unusual spikes and upcoming bills trigger alerts'],
-  k:['Python','Next.js','ML','PostgreSQL','Tailwind CSS'],g:''},
+ trainbot:{t:'TrainBot',i:'train-front',d:'A Telegram bot that checks IRCTC seat availability for any route you send it, and alerts you when seats or RAC open up.',
+  f:['Free-form queries: route, train number, date, class, quota','Concurrent availability checks with a thread pool','Watches that re-check on a schedule','Alerts only when availability changes'],
+  w:['You send a message such as "SC TUNI 12740 30-12-2026 3A"','The bot parses the route, train, date, class, and quota','It queries the availability API for each train and class','Results are sent to Telegram; watches notify on change'],
+  k:['Python','Telegram Bot API','Threading','systemd'],g:G+'trainbot'},
+ whatsapp:{t:'WhatsApp AI Automation',i:'message-circle',d:'A WhatsApp assistant that replies in my style using an LLM, with memory, voice and image handling, and scheduled messages.',
+  f:['Style-matched replies using retrieval memory (ChromaDB)','Voice notes transcribed with Whisper, replies with gTTS','Image handling and emotion classification (PyTorch)','Scheduler, auto status updates, and backups'],
+  w:['whatsapp-web.js receives a message in bot.js','The Flask service builds context from memory and style data','Groq LLM generates a reply in the owner\'s style','The reply is sent back; Redis caches recent state'],
+  k:['Node.js','Flask','Groq','ChromaDB','Redis','PyTorch'],g:G+'whatsapp-ai-bot'},
+ money:{t:'Money Guardian',i:'shield-check',d:'An Android personal finance app built with Kotlin and Jetpack Compose. Currently in progress.',
+  f:['Material 3 theme and Compose entry screen','Planned: expense tracking and categories','Planned: overspending alerts','Planned: recurring bill reminders'],
+  w:['Built as a single-activity Compose app','Theme and typography set up with Material 3','Next: data layer and transaction screens'],
+  k:['Kotlin','Jetpack Compose','Material 3','Gradle'],g:G+'money-guardian'},
  scanner:{t:'Paper-Trading Scanner',i:'line-chart',d:'A daily scanner that uses an EMA200 trend filter and Bollinger Band scoring, with Telegram buy alerts and a Streamlit dashboard.',
-  f:['EMA200 trend filter','Bollinger Band distance scoring','Telegram signal alerts','Streamlit dashboard on port 8501'],
-  w:['Cron job runs daily at 4:05 PM IST','Scanner scores each stock on trend and band distance','Buy signals are sent to Telegram','Results are logged for 30+ days of evaluation'],
-  k:['Python','Streamlit','Cron','Telegram'],g:''}
+  f:['EMA, RSI, MACD, Bollinger, and ATR indicators','Backtesting and portfolio backtests','Telegram signal alerts','Streamlit dashboard'],
+  w:['A cron job runs the scan daily at 4:05 PM IST','Each stock is scored on trend and band distance','Buy signals are sent to Telegram','Trades are logged for 30+ days of evaluation'],
+  k:['Python','pandas','yfinance','Streamlit','Cron'],g:G+'paper-trading-scanner'}
 };
 const modal=document.getElementById('modal');
 function openProject(id){const p=P[id]; if(!p) return;
