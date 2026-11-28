@@ -216,20 +216,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 .repo .meta{display:flex;gap:14px;margin-top:12px;font-family:var(--mono);font-size:11.5px;color:var(--faint)}
 .skel{height:118px;border-radius:14px;background:linear-gradient(90deg,var(--card),var(--bg2),var(--card));background-size:200% 100%;animation:sh 1.4s infinite}
 @keyframes sh{to{background-position:-200% 0}}
-#resume{display:none}
 @media(max-width:860px){.repo-grid{grid-template-columns:1fr}}
-@media print{
-  @page{margin:16mm}
-  body>*:not(#resume){display:none!important}
-  #resume{display:block!important;color:#000;background:#fff;font-size:10.5pt;line-height:1.5;font-family:Inter,Arial,sans-serif}
-  #resume h1{font-size:22pt;letter-spacing:-.02em}
-  #resume .r-sub{color:#444;margin-bottom:10pt}
-  #resume h2{font-size:11pt;text-transform:uppercase;letter-spacing:.08em;border-bottom:1px solid #999;padding-bottom:3pt;margin:14pt 0 6pt;color:#000}
-  #resume h3{font-size:11pt;margin-top:6pt}
-  #resume ul{margin:4pt 0 0 16pt;list-style:disc}
-  #resume li{margin-bottom:2pt}
-  #resume .r-row{display:flex;justify-content:space-between}
-}
 </style>
 </head>
 <body>
@@ -258,7 +245,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
       <h1>Python developer building <em>AI automation</em> and backends.</h1>
       <p class="lead">I'm <b>Prasad</b>. I work on <b>AI use cases</b> at Infosys, and I ship side projects end to end: bots, APIs, and data tools.</p>
       <div class="cta">
-        <button class="btn btn-primary" data-print><i data-lucide="download"></i> Download resume</button>
+        <a class="btn btn-primary" href="Prasad_Gollu_Resume.pdf" download><i data-lucide="download"></i> Download resume</a>
         <a href="#projects" class="btn btn-ghost">View projects <i data-lucide="arrow-right"></i></a>
         <a href="mailto:golluprasad97@gmail.com" class="btn btn-ghost"><i data-lucide="mail"></i> Email me</a>
       </div>
@@ -343,8 +330,12 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
     </article>
   </div>
   <div class="repos reveal">
-    <div class="repos-h"><div><span class="eyebrow">Open source</span><h3>Latest from GitHub</h3></div><span class="live"><span class="dot"></span>live from the GitHub API</span></div>
-    <div class="repo-grid" id="repos"><div class="skel"></div><div class="skel"></div><div class="skel"></div></div>
+    <div class="repos-h"><div><span class="eyebrow">Open source</span><h3>Latest from GitHub</h3></div><a class="live" href="https://github.com/prasad221?tab=repositories" target="_blank" rel="noopener">All repositories <i data-lucide="arrow-up-right"></i></a></div>
+    <div class="repo-grid" id="repos">
+      <a class="repo" href="https://github.com/prasad221/trainbot" target="_blank" rel="noopener"><b>trainbot</b><p>Telegram bot that checks IRCTC seat availability and alerts you when seats open up.</p><div class="meta"><span>Python</span></div></a>
+      <a class="repo" href="https://github.com/prasad221/paper-trading-scanner" target="_blank" rel="noopener"><b>paper-trading-scanner</b><p>Daily scanner with EMA200 and Bollinger Band scoring, Telegram alerts, and a dashboard.</p><div class="meta"><span>Python</span></div></a>
+      <a class="repo" href="https://github.com/prasad221/money-guardian" target="_blank" rel="noopener"><b>money-guardian</b><p>Android personal finance app built with Kotlin and Jetpack Compose.</p><div class="meta"><span>Kotlin</span></div></a>
+    </div>
   </div>
 </div></section>
 
@@ -372,7 +363,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
     <div class="cta">
       <a class="btn btn-primary" href="mailto:golluprasad97@gmail.com"><i data-lucide="mail"></i> golluprasad97@gmail.com</a>
       <a class="btn btn-ghost" href="https://github.com/prasad221" target="_blank" rel="noopener"><i data-lucide="github"></i> GitHub</a>
-      <button class="btn btn-ghost" data-print><i data-lucide="download"></i> Resume (PDF)</button>
+      <a class="btn btn-ghost" href="Prasad_Gollu_Resume.pdf" download><i data-lucide="download"></i> Resume (PDF)</a>
     </div>
   </div>
 </div></section>
@@ -393,31 +384,6 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
     </div>
   </div>
 </div>
-<section id="resume" aria-hidden="true">
-  <h1>Prasad Gollu</h1>
-  <div class="r-sub">Python Developer, AI Use Cases &middot; Visakhapatnam, India &middot; golluprasad97@gmail.com &middot; github.com/prasad221</div>
-  <h2>Summary</h2>
-  <p>Python developer at Infosys since 2022, working on AI use cases: APIs, automation pipelines, and LLM-powered workflows. Builds bots, backends, and data tools in personal projects.</p>
-  <h2>Experience</h2>
-  <div class="r-row"><h3>Python Developer, AI Use Cases &middot; Infosys Limited</h3><span>2022 &ndash; Present</span></div>
-  <ul>
-    <li>Develop Python services and automation for AI use cases.</li>
-    <li>Integrate LLM-based features into existing business workflows.</li>
-    <li>Work in Agile teams: code reviews, testing, and releases.</li>
-  </ul>
-  <h2>Projects</h2>
-  <h3>TrainBot</h3><ul><li>Telegram bot that checks IRCTC seat availability for a route and alerts when seats or RAC open up. Python, concurrent checks with a thread pool, systemd.</li></ul>
-  <h3>WhatsApp AI Bot</h3><ul><li>WhatsApp assistant that replies in the owner's style using an LLM, with retrieval memory, voice and image handling, and scheduled messages. Node.js, Flask, Groq, ChromaDB, Redis.</li></ul>
-  <h3>Paper-Trading Scanner</h3><ul><li>Daily scanner with an EMA200 trend filter and Bollinger Band scoring, Telegram alerts, and a Streamlit dashboard. Python, pandas, yfinance.</li></ul>
-  <h3>Money Guardian</h3><ul><li>Android personal finance app in Kotlin and Jetpack Compose (in progress).</li></ul>
-  <h2>Skills</h2>
-  <p>Python, SQL, JavaScript, Kotlin, Java, C &middot; LLM APIs, ChromaDB, Whisper, PyTorch &middot; Flask, Redis, Streamlit, Git, Cron &middot; Networking (Cisco)</p>
-  <h2>Education</h2>
-  <div class="r-row"><span><b>B.Tech, Computer Science and Engineering</b>, Pragati Engineering College (7.5 CGPA)</span><span>2019 &ndash; 2022</span></div>
-  <div class="r-row"><span><b>Diploma, Computer Engineering</b>, Smt. B. Seetha Polytechnic (75%)</span><span>2016 &ndash; 2019</span></div>
-  <h2>Certifications</h2>
-  <p>Cisco Networking Academy: CCNA and Cybersecurity certificates</p>
-</section>
 <div class="toast" id="toast" role="status" aria-live="polite">Email copied</div>
 
 <script>
@@ -530,12 +496,12 @@ function ago(d){ const days=Math.floor((Date.now()-new Date(d))/864e5); return d
   try{ let data=null; try{ data=JSON.parse(sessionStorage.getItem('gh_repos')||'null'); }catch(e){}
     if(!data){ const r=await fetch('https://api.github.com/users/prasad221/repos?per_page=100&sort=updated'); if(!r.ok) throw new Error(r.status); data=await r.json(); try{ sessionStorage.setItem('gh_repos',JSON.stringify(data)); }catch(e){} }
     const list=data.filter(r=>!r.fork).sort((a,b)=>new Date(b.pushed_at)-new Date(a.pushed_at)).slice(0,6);
-    box.innerHTML=list.length?list.map(r=>'<a class="repo" href="'+esc(r.html_url)+'" target="_blank" rel="noopener"><b>'+esc(r.name)+'</b><p>'+esc(r.description||'No description yet.')+'</p><div class="meta">'+(r.language?'<span>'+esc(r.language)+'</span>':'')+'<span>★ '+r.stargazers_count+'</span><span>updated '+ago(r.pushed_at)+'</span></div></a>').join(''):'<p class="note">No public repositories yet.</p>';
-  }catch(e){ box.innerHTML='<p class="note">GitHub activity is unavailable right now. See <a href="https://github.com/prasad221" target="_blank" rel="noopener" style="color:var(--accent)">github.com/prasad221</a>.</p>'; }
+    if(list.length) box.innerHTML=list.map(r=>'<a class="repo" href="'+esc(r.html_url)+'" target="_blank" rel="noopener"><b>'+esc(r.name)+'</b><p>'+esc(r.description||'No description yet.')+'</p><div class="meta">'+(r.language?'<span>'+esc(r.language)+'</span>':'')+'<span>★ '+r.stargazers_count+'</span><span>updated '+ago(r.pushed_at)+'</span></div></a>').join('');
+  }catch(e){ /* keep the static cards */ }
   icons(); })();
 
 // 6. Resume: print to PDF
-$$('[data-print]').forEach(b=>b.onclick=()=>window.print());
+
 </script>
 </body>
 </html>
