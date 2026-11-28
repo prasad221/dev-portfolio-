@@ -5,6 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Prasad Gollu | Python Developer, AI Automation</title>
 <meta name="description" content="Python developer at Infosys building AI use cases, automation, and backends. Projects: TrainBot, WhatsApp AI Bot, Paper-Trading Scanner, Money Guardian." />
+<meta name="theme-color" content="#0a0a0b" />
+<meta property="og:title" content="Prasad Gollu | Python Developer, AI Automation" />
+<meta property="og:description" content="Python developer at Infosys building AI use cases, automation, and backends." />
+<meta property="og:type" content="website" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%236b9bff%27/%3E%3Ctext x=%2716%27 y=%2721%27 font-size=%2714%27 font-weight=%27800%27 text-anchor=%27middle%27 fill=%27%230a0a0b%27 font-family=%27sans-serif%27%3EPG%3C/text%3E%3C/svg%3E" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
@@ -197,7 +202,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
     <div class="actions">
       <a class="icon-btn" href="https://github.com/prasad221" target="_blank" rel="noopener" aria-label="GitHub"><i data-lucide="github"></i></a>
       <button class="icon-btn" id="theme" aria-label="Toggle theme"><i data-lucide="sun"></i></button>
-      <button class="icon-btn" id="menu" aria-label="Menu"><i data-lucide="menu"></i></button>
+      <button class="icon-btn" id="menu" aria-label="Menu" aria-expanded="false" aria-controls="links"><i data-lucide="menu"></i></button>
     </div>
   </div>
 </header>
@@ -234,7 +239,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
     <div><b>2022</b><span>Joined Infosys</span></div>
     <div><b>4</b><span>Personal projects</span></div>
     <div><b>3</b><span>Languages spoken</span></div>
-    <div><b>CCNA</b><span>Cisco certified</span></div>
+    <div><b>2</b><span>Cisco Academy certificates</span></div>
   </div>
 </div></section>
 
@@ -304,7 +309,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
   <div class="skills">
     <div class="card reveal"><h3><i data-lucide="terminal"></i> Languages</h3><div class="tags"><span class="tag">Python</span><span class="tag">SQL</span><span class="tag">JavaScript</span><span class="tag">Kotlin</span><span class="tag">Java</span><span class="tag">C</span></div></div>
     <div class="card reveal"><h3><i data-lucide="cpu"></i> AI &amp; Automation</h3><div class="tags"><span class="tag">LLM APIs (Groq)</span><span class="tag">ChromaDB</span><span class="tag">Whisper</span><span class="tag">PyTorch</span><span class="tag">Telegram bots</span></div></div>
-    <div class="card reveal"><h3><i data-lucide="layers"></i> Backend &amp; Tools</h3><div class="tags"><span class="tag">Flask</span><span class="tag">Redis</span><span class="tag">Streamlit</span><span class="tag">Git</span><span class="tag">Cron</span><span class="tag">Cisco CCNA</span></div></div>
+    <div class="card reveal"><h3><i data-lucide="layers"></i> Backend &amp; Tools</h3><div class="tags"><span class="tag">Flask</span><span class="tag">Redis</span><span class="tag">Streamlit</span><span class="tag">Git</span><span class="tag">Cron</span><span class="tag">Networking (Cisco)</span></div></div>
   </div>
   <div class="edu">
     <div class="card reveal"><b>B.Tech, Computer Science</b><span>Pragati Engineering College · 7.5 CGPA</span></div>
@@ -327,7 +332,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 </div></section>
 </main>
 
-<footer><div class="wrap"><span>© 2026 Prasad Gollu</span><span>Built with Next.js, Tailwind CSS, and Vercel</span></div></footer>
+<footer><div class="wrap"><span>© 2026 Prasad Gollu</span><span>Designed and built by Prasad Gollu</span></div></footer>
 
 <div id="modal" role="dialog" aria-modal="true" aria-labelledby="m-title">
   <div class="sheet">
@@ -341,7 +346,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
     </div>
   </div>
 </div>
-<div class="toast" id="toast">Email copied</div>
+<div class="toast" id="toast" role="status" aria-live="polite">Email copied</div>
 
 <script>
 const EMAIL='golluprasad97@gmail.com', G='https://github.com/prasad221/';
@@ -373,8 +378,9 @@ setThemeIcon();
 $('#theme').onclick=()=>{ const n=document.documentElement.dataset.theme==='dark'?'light':'dark'; document.documentElement.dataset.theme=n; try{localStorage.setItem('theme',n)}catch(e){} setThemeIcon(); };
 
 // mobile menu
-$('#menu').onclick=()=>$('#links').classList.toggle('open');
-$$('#links a').forEach(a=>a.onclick=()=>$('#links').classList.remove('open'));
+function setMenu(o){ $('#links').classList.toggle('open',o); $('#menu').setAttribute('aria-expanded',o); }
+$('#menu').onclick=()=>setMenu(!$('#links').classList.contains('open'));
+$$('#links a').forEach(a=>a.onclick=()=>setMenu(false));
 
 // typewriter
 const words=['AI automation','Python backends','WhatsApp bots','data tools']; let wi=0,ci=0,del=false; const typed=$('#typed');
@@ -382,14 +388,17 @@ const words=['AI automation','Python backends','WhatsApp bots','data tools']; le
   if(!del&&ci===w.length){del=true;d=1500} else if(del&&ci===0){del=false;wi=(wi+1)%words.length;d=300} setTimeout(tick,d); })();
 
 // reveal
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+const io=new IntersectionObserver(es=>es.forEach(e=>{ if(!e.isIntersecting) return; const el=e.target; el.classList.add('in'); io.unobserve(el);
+  setTimeout(()=>el.classList.remove('reveal','in'),800); }),{threshold:.12});
 $$('.reveal').forEach(el=>io.observe(el));
 
 // scroll spy + progress
 const secs=$$('main section'), links=$$('#links a');
 const spy=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting) links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+e.target.id)) }),{rootMargin:'-45% 0px -50% 0px'});
 secs.forEach(s=>spy.observe(s));
-addEventListener('scroll',()=>{ $('#bar').style.width=(scrollY/(document.body.scrollHeight-innerHeight)*100)+'%' },{passive:true});
+let ticking=false;
+addEventListener('scroll',()=>{ if(ticking) return; ticking=true; requestAnimationFrame(()=>{
+  const max=document.documentElement.scrollHeight-innerHeight; $('#bar').style.width=(max>0?scrollY/max*100:0)+'%'; ticking=false; }); },{passive:true});
 
 // spotlight
 $$('.spot').forEach(el=>el.addEventListener('mousemove',e=>{const r=el.getBoundingClientRect(); el.style.setProperty('--mx',(e.clientX-r.left)+'px'); el.style.setProperty('--my',(e.clientY-r.top)+'px')}));
@@ -412,7 +421,14 @@ function openP(id){ const p=P[id]; if(!p) return; lastFocus=document.activeEleme
 function closeP(){ modal.classList.remove('open'); document.body.style.overflow=''; if(lastFocus) lastFocus.focus(); }
 $$('.proj').forEach(c=>{ c.onclick=()=>openP(c.dataset.id); c.onkeydown=e=>{ if(e.key==='Enter'||e.key===' '){e.preventDefault();openP(c.dataset.id)} }; });
 $('#m-close').onclick=closeP; modal.onclick=e=>{ if(e.target===modal) closeP() };
-addEventListener('keydown',e=>{ if(e.key==='Escape') closeP() });
+addEventListener('keydown',e=>{
+  if(e.key==='Escape'){ closeP(); setMenu(false); }
+  if(e.key==='Tab' && modal.classList.contains('open')){
+    const f=[...modal.querySelectorAll('a[href],button')].filter(x=>x.offsetParent!==null); if(!f.length) return;
+    const first=f[0], last=f[f.length-1];
+    if(e.shiftKey && document.activeElement===first){ e.preventDefault(); last.focus(); }
+    else if(!e.shiftKey && document.activeElement===last){ e.preventDefault(); first.focus(); } }
+});
 
 // copy email
 function toast(m){ const t=$('#toast'); t.textContent=m; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),1800) }
