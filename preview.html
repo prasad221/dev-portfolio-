@@ -188,10 +188,48 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
   #menu{display:grid}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}html{scroll-behavior:auto}}
+
+/* ===== Advanced layer ===== */
+#net{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.55}
+.tl{position:relative}
+.tl-fill{position:absolute;left:-1px;top:0;width:2px;height:0;background:var(--accent);box-shadow:0 0 12px var(--accent);border-radius:2px;transition:height .15s linear}
+.proj{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:border-color .25s,transform .15s ease-out}
+.proj:hover{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(-4px)}
+.btn-primary{will-change:transform}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.node{padding:8px 12px;border:1px solid var(--line2);border-radius:10px;font-family:var(--mono);font-size:12px;color:var(--muted);background:var(--bg2);animation:lit 5s infinite;animation-delay:calc(var(--i) * .55s)}
+.arrow{color:var(--faint);font-family:var(--mono);font-size:12px}
+@keyframes lit{0%,16%,100%{border-color:var(--line2);color:var(--muted);box-shadow:none}6%{border-color:var(--accent);color:var(--text);box-shadow:0 0 0 3px var(--glow)}}
+.repos{margin-top:56px}
+.repos-h{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:18px}
+.repos-h h3{font-size:18px;letter-spacing:-.01em}
+.live{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:12px;color:var(--faint)}
+.repo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.repo{display:block;padding:18px;background:var(--card);border:1px solid var(--line);border-radius:14px;transition:.25s}
+.repo:hover{border-color:var(--line2);transform:translateY(-3px)}
+.repo b{display:block;font-size:15px;margin-bottom:6px;word-break:break-word}
+.repo p{font-size:13px;color:var(--muted);min-height:40px}
+.repo .meta{display:flex;gap:14px;margin-top:12px;font-family:var(--mono);font-size:11.5px;color:var(--faint)}
+.skel{height:118px;border-radius:14px;background:linear-gradient(90deg,var(--card),var(--bg2),var(--card));background-size:200% 100%;animation:sh 1.4s infinite}
+@keyframes sh{to{background-position:-200% 0}}
+#resume{display:none}
+@media(max-width:860px){.repo-grid{grid-template-columns:1fr}}
+@media print{
+  @page{margin:16mm}
+  body>*:not(#resume){display:none!important}
+  #resume{display:block!important;color:#000;background:#fff;font-size:10.5pt;line-height:1.5;font-family:Inter,Arial,sans-serif}
+  #resume h1{font-size:22pt;letter-spacing:-.02em}
+  #resume .r-sub{color:#444;margin-bottom:10pt}
+  #resume h2{font-size:11pt;text-transform:uppercase;letter-spacing:.08em;border-bottom:1px solid #999;padding-bottom:3pt;margin:14pt 0 6pt;color:#000}
+  #resume h3{font-size:11pt;margin-top:6pt}
+  #resume ul{margin:4pt 0 0 16pt;list-style:disc}
+  #resume li{margin-bottom:2pt}
+  #resume .r-row{display:flex;justify-content:space-between}
+}
 </style>
 </head>
 <body>
-<div id="bar"></div><div class="bg-fx"></div>
+<div id="bar"></div><div class="bg-fx"></div><canvas id="net" aria-hidden="true"></canvas>
 
 <header>
   <div class="nav">
@@ -237,9 +275,9 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
   </div>
   <div class="glance reveal">
     <div><b>2022</b><span>Joined Infosys</span></div>
-    <div><b>4</b><span>Personal projects</span></div>
-    <div><b>3</b><span>Languages spoken</span></div>
-    <div><b>2</b><span>Cisco Academy certificates</span></div>
+    <div><b data-count="4">0</b><span>Personal projects</span></div>
+    <div><b data-count="3">0</b><span>Languages spoken</span></div>
+    <div><b data-count="2">0</b><span>Cisco Academy certificates</span></div>
   </div>
 </div></section>
 
@@ -256,7 +294,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 <!-- EXPERIENCE -->
 <section id="experience"><div class="wrap">
   <div class="reveal"><span class="eyebrow">Experience</span><h2>Where I've worked</h2></div>
-  <div class="tl">
+  <div class="tl" id="tl"><span class="tl-fill" id="tlfill"></span>
     <div class="job reveal"><div class="card spot">
       <div class="job-head"><div><h3>Python Developer, AI Use Cases</h3><div class="org">Infosys Limited</div></div><span class="when">2022 – PRESENT</span></div>
       <!-- TODO: replace with your real achievements and numbers -->
@@ -301,6 +339,10 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
       <div class="tags"><span class="tag">Kotlin</span><span class="tag">Jetpack Compose</span><span class="tag">Material 3</span></div>
     </article>
   </div>
+  <div class="repos reveal">
+    <div class="repos-h"><div><span class="eyebrow">Open source</span><h3>Latest from GitHub</h3></div><span class="live"><span class="dot"></span>live from the GitHub API</span></div>
+    <div class="repo-grid" id="repos"><div class="skel"></div><div class="skel"></div><div class="skel"></div></div>
+  </div>
 </div></section>
 
 <!-- SKILLS -->
@@ -327,6 +369,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
     <div class="cta">
       <a class="btn btn-primary" href="mailto:golluprasad97@gmail.com"><i data-lucide="mail"></i> golluprasad97@gmail.com</a>
       <a class="btn btn-ghost" href="https://github.com/prasad221" target="_blank" rel="noopener"><i data-lucide="github"></i> GitHub</a>
+      <button class="btn btn-ghost" id="print"><i data-lucide="download"></i> Resume (PDF)</button>
     </div>
   </div>
 </div></section>
@@ -339,6 +382,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
     <div class="sheet-h"><h3 id="m-title"></h3><button class="icon-btn" id="m-close" aria-label="Close"><i data-lucide="x"></i></button></div>
     <div class="sheet-b">
       <p id="m-desc"></p>
+      <div><h4>Architecture</h4><div class="flow" id="m-arch"></div></div>
       <div><h4>Key features</h4><ul id="m-feat"></ul></div>
       <div><h4>How it works</h4><ol id="m-flow"></ol></div>
       <div><h4>Tech stack</h4><div class="tags" id="m-tech" style="margin-top:0"></div></div>
@@ -346,6 +390,31 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
     </div>
   </div>
 </div>
+<section id="resume" aria-hidden="true">
+  <h1>Prasad Gollu</h1>
+  <div class="r-sub">Python Developer, AI Use Cases &middot; Visakhapatnam, India &middot; golluprasad97@gmail.com &middot; github.com/prasad221</div>
+  <h2>Summary</h2>
+  <p>Python developer at Infosys since 2022, working on AI use cases: APIs, automation pipelines, and LLM-powered workflows. Builds bots, backends, and data tools in personal projects.</p>
+  <h2>Experience</h2>
+  <div class="r-row"><h3>Python Developer, AI Use Cases &middot; Infosys Limited</h3><span>2022 &ndash; Present</span></div>
+  <ul>
+    <li>Develop Python services and automation for AI use cases.</li>
+    <li>Integrate LLM-based features into existing business workflows.</li>
+    <li>Work in Agile teams: code reviews, testing, and releases.</li>
+  </ul>
+  <h2>Projects</h2>
+  <h3>TrainBot</h3><ul><li>Telegram bot that checks IRCTC seat availability for a route and alerts when seats or RAC open up. Python, concurrent checks with a thread pool, systemd.</li></ul>
+  <h3>WhatsApp AI Bot</h3><ul><li>WhatsApp assistant that replies in the owner's style using an LLM, with retrieval memory, voice and image handling, and scheduled messages. Node.js, Flask, Groq, ChromaDB, Redis.</li></ul>
+  <h3>Paper-Trading Scanner</h3><ul><li>Daily scanner with an EMA200 trend filter and Bollinger Band scoring, Telegram alerts, and a Streamlit dashboard. Python, pandas, yfinance.</li></ul>
+  <h3>Money Guardian</h3><ul><li>Android personal finance app in Kotlin and Jetpack Compose (in progress).</li></ul>
+  <h2>Skills</h2>
+  <p>Python, SQL, JavaScript, Kotlin, Java, C &middot; LLM APIs, ChromaDB, Whisper, PyTorch &middot; Flask, Redis, Streamlit, Git, Cron &middot; Networking (Cisco)</p>
+  <h2>Education</h2>
+  <div class="r-row"><span><b>B.Tech, Computer Science and Engineering</b>, Pragati Engineering College (7.5 CGPA)</span><span>2019 &ndash; 2022</span></div>
+  <div class="r-row"><span><b>Diploma, Computer Engineering</b>, Smt. B. Seetha Polytechnic (75%)</span><span>2016 &ndash; 2019</span></div>
+  <h2>Certifications</h2>
+  <p>Cisco Networking Academy: CCNA and Cybersecurity certificates</p>
+</section>
 <div class="toast" id="toast" role="status" aria-live="polite">Email copied</div>
 
 <script>
@@ -409,7 +478,14 @@ $$('.chip-f').forEach(b=>b.onclick=()=>{ $$('.chip-f').forEach(x=>x.classList.re
 
 // modal
 const modal=$('#modal'); let lastFocus=null;
+const A={
+ trainbot:['Telegram message','Query parser','Availability API','Thread pool','Change check','Telegram alert'],
+ whatsapp:['whatsapp-web.js','Flask API','Memory (ChromaDB)','Groq LLM','Style scorer','Reply'],
+ scanner:['Cron 4:05 PM','yfinance data','Indicators','Scoring','Trade log','Telegram + dashboard'],
+ money:['MainActivity','Compose UI','Material 3 theme']
+};
 function openP(id){ const p=P[id]; if(!p) return; lastFocus=document.activeElement;
+  $('#m-arch').innerHTML=(A[id]||[]).map((n,i)=>(i?'<span class="arrow">→</span>':'')+'<span class="node" style="--i:'+i+'">'+n+'</span>').join('');
   $('#m-title').textContent=p.t; $('#m-desc').textContent=p.d;
   $('#m-feat').innerHTML=p.f.map(x=>'<li>'+x+'</li>').join('');
   $('#m-flow').innerHTML=p.w.map(x=>'<li>'+x+'</li>').join('');
@@ -433,6 +509,60 @@ addEventListener('keydown',e=>{
 // copy email
 function toast(m){ const t=$('#toast'); t.textContent=m; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),1800) }
 $('#copy').onclick=async()=>{ try{ await navigator.clipboard.writeText(EMAIL); toast('Email copied'); }catch(e){ location.href='mailto:'+EMAIL } };
+
+/* ===== Advanced layer ===== */
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
+
+// 1. Network background (canvas)
+(function(){ const cv=$('#net'); if(!cv) return; const ctx=cv.getContext('2d'); let W,H,pts=[],col='#6b9bff',frame=0; const m={x:-999,y:-999};
+  function readCol(){ col=getComputedStyle(document.documentElement).getPropertyValue('--accent').trim()||col; }
+  function resize(){ const d=Math.min(devicePixelRatio||1,2); W=innerWidth; H=innerHeight; cv.width=W*d; cv.height=H*d; ctx.setTransform(d,0,0,d,0,0);
+    const n=Math.round(Math.min(70,W*H/22000)); pts=Array.from({length:n},()=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.28,vy:(Math.random()-.5)*.28})); }
+  function draw(){ if(++frame%90===0) readCol(); ctx.clearRect(0,0,W,H); ctx.fillStyle=col; ctx.strokeStyle=col;
+    for(const p of pts){ if(!reduce){ p.x+=p.vx; p.y+=p.vy; if(p.x<0||p.x>W) p.vx*=-1; if(p.y<0||p.y>H) p.vy*=-1; }
+      ctx.globalAlpha=.7; ctx.beginPath(); ctx.arc(p.x,p.y,1.6,0,6.283); ctx.fill(); }
+    for(let i=0;i<pts.length;i++){ const a=pts[i];
+      for(let j=i+1;j<pts.length;j++){ const b=pts[j], d=Math.hypot(a.x-b.x,a.y-b.y); if(d<130){ ctx.globalAlpha=(1-d/130)*.35; ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y); ctx.stroke(); } }
+      const dm=Math.hypot(a.x-m.x,a.y-m.y); if(dm<170){ ctx.globalAlpha=(1-dm/170)*.6; ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.lineTo(m.x,m.y); ctx.stroke(); } }
+    if(!reduce) requestAnimationFrame(draw); }
+  addEventListener('mousemove',e=>{m.x=e.clientX;m.y=e.clientY},{passive:true});
+  addEventListener('resize',()=>{resize(); if(reduce) draw();}); readCol(); resize(); draw(); })();
+
+// 2. Count-up numbers
+const cio=new IntersectionObserver(es=>es.forEach(e=>{ if(!e.isIntersecting) return; const el=e.target, t=+el.dataset.count; cio.unobserve(el);
+  if(reduce){ el.textContent=t; return; } const t0=performance.now();
+  (function step(now){ const k=Math.min((now-t0)/900,1); el.textContent=Math.round(t*(1-Math.pow(1-k,3))); if(k<1) requestAnimationFrame(step); })(t0); }),{threshold:.6});
+$$('[data-count]').forEach(el=>cio.observe(el));
+
+// 3. 3D tilt on project cards + magnetic buttons
+if(fine && !reduce){
+  $$('.proj').forEach(c=>{ c.addEventListener('mousemove',e=>{ const r=c.getBoundingClientRect(), px=(e.clientX-r.left)/r.width, py=(e.clientY-r.top)/r.height;
+      c.style.setProperty('--ry',((px-.5)*8).toFixed(2)+'deg'); c.style.setProperty('--rx',((.5-py)*8).toFixed(2)+'deg'); });
+    c.addEventListener('mouseleave',()=>{ c.style.setProperty('--rx','0deg'); c.style.setProperty('--ry','0deg'); }); });
+  $$('.btn-primary').forEach(b=>{ b.addEventListener('mousemove',e=>{ const r=b.getBoundingClientRect();
+      b.style.transform='translate('+((e.clientX-r.left-r.width/2)*.2)+'px,'+((e.clientY-r.top-r.height/2)*.3)+'px)'; });
+    b.addEventListener('mouseleave',()=>{ b.style.transform=''; }); });
+}
+
+// 4. Scroll-linked experience timeline
+(function(){ const tl=$('#tl'), fill=$('#tlfill'); if(!tl||!fill) return; let t=false;
+  function upd(){ const r=tl.getBoundingClientRect(); const p=Math.max(0,Math.min(1,(innerHeight*.65-r.top)/r.height)); fill.style.height=(p*100)+'%'; t=false; }
+  addEventListener('scroll',()=>{ if(!t){ t=true; requestAnimationFrame(upd); } },{passive:true}); upd(); })();
+
+// 5. Live GitHub repos (cached for the session)
+function esc(x){ return String(x==null?'':x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function ago(d){ const days=Math.floor((Date.now()-new Date(d))/864e5); return days<1?'today':days<31?days+'d ago':days<365?Math.floor(days/30)+'mo ago':Math.floor(days/365)+'y ago'; }
+(async function(){ const box=$('#repos'); if(!box) return;
+  try{ let data=null; try{ data=JSON.parse(sessionStorage.getItem('gh_repos')||'null'); }catch(e){}
+    if(!data){ const r=await fetch('https://api.github.com/users/prasad221/repos?per_page=100&sort=updated'); if(!r.ok) throw new Error(r.status); data=await r.json(); try{ sessionStorage.setItem('gh_repos',JSON.stringify(data)); }catch(e){} }
+    const list=data.filter(r=>!r.fork).sort((a,b)=>new Date(b.pushed_at)-new Date(a.pushed_at)).slice(0,6);
+    box.innerHTML=list.length?list.map(r=>'<a class="repo" href="'+esc(r.html_url)+'" target="_blank" rel="noopener"><b>'+esc(r.name)+'</b><p>'+esc(r.description||'No description yet.')+'</p><div class="meta">'+(r.language?'<span>'+esc(r.language)+'</span>':'')+'<span>★ '+r.stargazers_count+'</span><span>updated '+ago(r.pushed_at)+'</span></div></a>').join(''):'<p class="note">No public repositories yet.</p>';
+  }catch(e){ box.innerHTML='<p class="note">GitHub activity is unavailable right now. See <a href="https://github.com/prasad221" target="_blank" rel="noopener" style="color:var(--accent)">github.com/prasad221</a>.</p>'; }
+  icons(); })();
+
+// 6. Resume: print to PDF
+$('#print').onclick=()=>window.print();
 </script>
 </body>
 </html>
