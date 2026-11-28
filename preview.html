@@ -10,6 +10,7 @@
 <meta property="og:description" content="Python developer at Infosys building AI use cases, automation, and backends." />
 <meta property="og:type" content="website" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%236b9bff%27/%3E%3Ctext x=%2716%27 y=%2721%27 font-size=%2714%27 font-weight=%27800%27 text-anchor=%27middle%27 fill=%27%230a0a0b%27 font-family=%27sans-serif%27%3EPG%3C/text%3E%3C/svg%3E" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Prasad Gollu","jobTitle":"Python Developer","worksFor":{"@type":"Organization","name":"Infosys"},"email":"mailto:golluprasad97@gmail.com","url":"https://github.com/prasad221","sameAs":["https://github.com/prasad221"],"address":{"@type":"PostalAddress","addressLocality":"Visakhapatnam","addressCountry":"IN"}}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
@@ -64,6 +65,12 @@ header{position:fixed;top:14px;left:0;right:0;z-index:50;padding:0 16px}
 .btn-ghost{border:1px solid var(--line2)}
 .btn-ghost:hover{background:var(--bg2)}
 
+.facts{padding:24px 26px}
+.facts h3{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:14px}
+.facts dl{display:grid}
+.facts dl>div{display:grid;grid-template-columns:96px 1fr;gap:12px;padding:11px 0;border-top:1px solid var(--line);font-size:14px}
+.facts dl>div:first-child{border-top:0}
+.facts dt{color:var(--faint)} .facts dd{color:var(--text)}
 /* Sections */
 section{padding:84px 0}
 .eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
@@ -190,11 +197,8 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}html{scroll-behavior:auto}}
 
 /* ===== Advanced layer ===== */
-#net{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.55}
 .tl{position:relative}
 .tl-fill{position:absolute;left:-1px;top:0;width:2px;height:0;background:var(--accent);box-shadow:0 0 12px var(--accent);border-radius:2px;transition:height .15s linear}
-.proj{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:border-color .25s,transform .15s ease-out}
-.proj:hover{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(-4px)}
 .btn-primary{will-change:transform}
 .flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .node{padding:8px 12px;border:1px solid var(--line2);border-radius:10px;font-family:var(--mono);font-size:12px;color:var(--muted);background:var(--bg2);animation:lit 5s infinite;animation-delay:calc(var(--i) * .55s)}
@@ -229,7 +233,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 </style>
 </head>
 <body>
-<div id="bar"></div><div class="bg-fx"></div><canvas id="net" aria-hidden="true"></canvas>
+<div id="bar"></div><div class="bg-fx"></div>
 
 <header>
   <div class="nav">
@@ -250,34 +254,33 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 <section id="home"><div class="wrap">
   <div class="hero">
     <div>
-      <div class="status"><span class="dot"></span>Python developer at Infosys</div>
-      <h1>I build <em id="typed">AI automation</em><span class="caret"></span><br/>that runs in production.</h1>
-      <p class="lead">I'm <b>Prasad</b>, a Python developer working on <b>AI use cases</b> at Infosys since 2022. After hours I build bots, backends, and data tools.</p>
+      <div class="status"><span class="dot"></span>Python developer at Infosys · since 2022</div>
+      <h1>Python developer building <em>AI automation</em> and backends.</h1>
+      <p class="lead">I'm <b>Prasad</b>. I work on <b>AI use cases</b> at Infosys, and I ship side projects end to end: bots, APIs, and data tools.</p>
       <div class="cta">
-        <a href="#projects" class="btn btn-primary">View projects <i data-lucide="arrow-right"></i></a>
-        <button class="btn btn-ghost" id="copy"><i data-lucide="mail"></i> Copy email</button>
+        <button class="btn btn-primary" data-print><i data-lucide="download"></i> Download resume</button>
+        <a href="#projects" class="btn btn-ghost">View projects <i data-lucide="arrow-right"></i></a>
+        <a href="mailto:golluprasad97@gmail.com" class="btn btn-ghost"><i data-lucide="mail"></i> Email me</a>
       </div>
-      <div class="social"><i data-lucide="map-pin"></i> Visakhapatnam, India</div>
+      <div class="social"><i data-lucide="map-pin"></i> Visakhapatnam, India <span style="opacity:.4">·</span> <a href="https://github.com/prasad221" target="_blank" rel="noopener" style="text-decoration:underline;text-underline-offset:3px">github.com/prasad221</a></div>
     </div>
-    <div class="code reveal">
-      <div class="code-top"><s></s><s></s><s></s><span style="margin-left:8px">prasad.py</span></div>
-<pre><span class="k">class</span> <span class="s">Prasad</span>:
-    role     = <span class="s">"Python Developer"</span>
-    company  = <span class="s">"Infosys"</span>
-    since    = <span class="s">2022</span>
-    focus    = [<span class="s">"AI use cases"</span>,
-                <span class="s">"Automation"</span>,
-                <span class="s">"Backends"</span>]
-    <span class="c"># side projects</span>
-    builds   = [<span class="s">"TrainBot"</span>, <span class="s">"WhatsApp bot"</span>,
-                <span class="s">"Trading scanner"</span>]</pre>
-    </div>
+    <aside class="card facts reveal" aria-label="At a glance">
+      <h3>At a glance</h3>
+      <dl>
+        <div><dt>Role</dt><dd>Python Developer, AI use cases</dd></div>
+        <div><dt>Company</dt><dd>Infosys, since 2022</dd></div>
+        <div><dt>Focus</dt><dd>LLM workflows, automation, backends</dd></div>
+        <div><dt>Stack</dt><dd>Python, Flask, Redis, Node.js</dd></div>
+        <div><dt>Education</dt><dd>B.Tech CSE, Pragati Engineering College</dd></div>
+        <div><dt>Languages</dt><dd>Telugu, English, Hindi</dd></div>
+      </dl>
+    </aside>
   </div>
   <div class="glance reveal">
-    <div><b>2022</b><span>Joined Infosys</span></div>
-    <div><b data-count="4">0</b><span>Personal projects</span></div>
-    <div><b data-count="3">0</b><span>Languages spoken</span></div>
+    <div><b data-count="4">0</b><span>Projects shipped on GitHub</span></div>
+    <div><b>4+ yrs</b><span>Professional experience</span></div>
     <div><b data-count="2">0</b><span>Cisco Academy certificates</span></div>
+    <div><b data-count="3">0</b><span>Languages spoken</span></div>
   </div>
 </div></section>
 
@@ -369,7 +372,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
     <div class="cta">
       <a class="btn btn-primary" href="mailto:golluprasad97@gmail.com"><i data-lucide="mail"></i> golluprasad97@gmail.com</a>
       <a class="btn btn-ghost" href="https://github.com/prasad221" target="_blank" rel="noopener"><i data-lucide="github"></i> GitHub</a>
-      <button class="btn btn-ghost" id="print"><i data-lucide="download"></i> Resume (PDF)</button>
+      <button class="btn btn-ghost" data-print><i data-lucide="download"></i> Resume (PDF)</button>
     </div>
   </div>
 </div></section>
@@ -451,11 +454,6 @@ function setMenu(o){ $('#links').classList.toggle('open',o); $('#menu').setAttri
 $('#menu').onclick=()=>setMenu(!$('#links').classList.contains('open'));
 $$('#links a').forEach(a=>a.onclick=()=>setMenu(false));
 
-// typewriter
-const words=['AI automation','Python backends','WhatsApp bots','data tools']; let wi=0,ci=0,del=false; const typed=$('#typed');
-(function tick(){ const w=words[wi]; ci+=del?-1:1; typed.textContent=w.slice(0,ci); let d=del?35:75;
-  if(!del&&ci===w.length){del=true;d=1500} else if(del&&ci===0){del=false;wi=(wi+1)%words.length;d=300} setTimeout(tick,d); })();
-
 // reveal
 const io=new IntersectionObserver(es=>es.forEach(e=>{ if(!e.isIntersecting) return; const el=e.target; el.classList.add('in'); io.unobserve(el);
   setTimeout(()=>el.classList.remove('reveal','in'),800); }),{threshold:.12});
@@ -514,36 +512,11 @@ $('#copy').onclick=async()=>{ try{ await navigator.clipboard.writeText(EMAIL); t
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
 
-// 1. Network background (canvas)
-(function(){ const cv=$('#net'); if(!cv) return; const ctx=cv.getContext('2d'); let W,H,pts=[],col='#6b9bff',frame=0; const m={x:-999,y:-999};
-  function readCol(){ col=getComputedStyle(document.documentElement).getPropertyValue('--accent').trim()||col; }
-  function resize(){ const d=Math.min(devicePixelRatio||1,2); W=innerWidth; H=innerHeight; cv.width=W*d; cv.height=H*d; ctx.setTransform(d,0,0,d,0,0);
-    const n=Math.round(Math.min(70,W*H/22000)); pts=Array.from({length:n},()=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.28,vy:(Math.random()-.5)*.28})); }
-  function draw(){ if(++frame%90===0) readCol(); ctx.clearRect(0,0,W,H); ctx.fillStyle=col; ctx.strokeStyle=col;
-    for(const p of pts){ if(!reduce){ p.x+=p.vx; p.y+=p.vy; if(p.x<0||p.x>W) p.vx*=-1; if(p.y<0||p.y>H) p.vy*=-1; }
-      ctx.globalAlpha=.7; ctx.beginPath(); ctx.arc(p.x,p.y,1.6,0,6.283); ctx.fill(); }
-    for(let i=0;i<pts.length;i++){ const a=pts[i];
-      for(let j=i+1;j<pts.length;j++){ const b=pts[j], d=Math.hypot(a.x-b.x,a.y-b.y); if(d<130){ ctx.globalAlpha=(1-d/130)*.35; ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y); ctx.stroke(); } }
-      const dm=Math.hypot(a.x-m.x,a.y-m.y); if(dm<170){ ctx.globalAlpha=(1-dm/170)*.6; ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.lineTo(m.x,m.y); ctx.stroke(); } }
-    if(!reduce) requestAnimationFrame(draw); }
-  addEventListener('mousemove',e=>{m.x=e.clientX;m.y=e.clientY},{passive:true});
-  addEventListener('resize',()=>{resize(); if(reduce) draw();}); readCol(); resize(); draw(); })();
-
 // 2. Count-up numbers
 const cio=new IntersectionObserver(es=>es.forEach(e=>{ if(!e.isIntersecting) return; const el=e.target, t=+el.dataset.count; cio.unobserve(el);
   if(reduce){ el.textContent=t; return; } const t0=performance.now();
   (function step(now){ const k=Math.min((now-t0)/900,1); el.textContent=Math.round(t*(1-Math.pow(1-k,3))); if(k<1) requestAnimationFrame(step); })(t0); }),{threshold:.6});
 $$('[data-count]').forEach(el=>cio.observe(el));
-
-// 3. 3D tilt on project cards + magnetic buttons
-if(fine && !reduce){
-  $$('.proj').forEach(c=>{ c.addEventListener('mousemove',e=>{ const r=c.getBoundingClientRect(), px=(e.clientX-r.left)/r.width, py=(e.clientY-r.top)/r.height;
-      c.style.setProperty('--ry',((px-.5)*8).toFixed(2)+'deg'); c.style.setProperty('--rx',((.5-py)*8).toFixed(2)+'deg'); });
-    c.addEventListener('mouseleave',()=>{ c.style.setProperty('--rx','0deg'); c.style.setProperty('--ry','0deg'); }); });
-  $$('.btn-primary').forEach(b=>{ b.addEventListener('mousemove',e=>{ const r=b.getBoundingClientRect();
-      b.style.transform='translate('+((e.clientX-r.left-r.width/2)*.2)+'px,'+((e.clientY-r.top-r.height/2)*.3)+'px)'; });
-    b.addEventListener('mouseleave',()=>{ b.style.transform=''; }); });
-}
 
 // 4. Scroll-linked experience timeline
 (function(){ const tl=$('#tl'), fill=$('#tlfill'); if(!tl||!fill) return; let t=false;
@@ -562,7 +535,7 @@ function ago(d){ const days=Math.floor((Date.now()-new Date(d))/864e5); return d
   icons(); })();
 
 // 6. Resume: print to PDF
-$('#print').onclick=()=>window.print();
+$$('[data-print]').forEach(b=>b.onclick=()=>window.print());
 </script>
 </body>
 </html>
