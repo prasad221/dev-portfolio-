@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Prasad Gollu | Python Developer · AI Automation</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://unpkg.com/lucide@latest"></script>
+<script>
+  tailwind.config = { darkMode: 'class', theme: { extend: {
+    fontFamily: { mono: ['ui-monospace','SFMono-Regular','Menlo','monospace'] },
+    keyframes: {
+      float: { '0%,100%': { transform: 'translateY(0)' }, '50%': { transform: 'translateY(-12px)' } },
+      marquee: { from: { transform: 'translateX(0)' }, to: { transform: 'translateX(-50%)' } },
+      blink: { '50%': { opacity: 0 } }
+    },
+    animation: { float: 'float 6s ease-in-out infinite', marquee: 'marquee 30s linear infinite', blink: 'blink 1s step-end infinite' }
+  }}}
+</script>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif; }
+  .aurora::before, .aurora::after { content:""; position:fixed; z-index:-1; border-radius:9999px; filter:blur(120px); opacity:.28; pointer-events:none; }
+  .aurora::before { width:520px; height:520px; top:-120px; left:-100px; background:#1e40af; }
+  .aurora::after { width:480px; height:480px; bottom:-120px; right:-80px; background:#0f172a; }
+  .light .aurora::before, .light .aurora::after { opacity:.10; }
+  .grid-bg { background-image: linear-gradient(rgba(148,163,184,.08) 1px, transparent 1px), linear-gradient(90deg, rgba(148,163,184,.08) 1px, transparent 1px); background-size: 44px 44px; mask-image: radial-gradient(ellipse at top, #000 30%, transparent 75%); -webkit-mask-image: radial-gradient(ellipse at top, #000 30%, transparent 75%); }
+  .gradient-text { background: linear-gradient(90deg,#60a5fa,#38bdf8); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .reveal { opacity:0; transform:translateY(24px); transition:all .7s cubic-bezier(.2,.7,.2,1); }
+  .reveal.show { opacity:1; transform:none; }
+  .spot { position:relative; overflow:hidden; }
+  .spot::before { content:""; position:absolute; inset:0; background:radial-gradient(320px circle at var(--x,50%) var(--y,50%), rgba(59,130,246,.18), transparent 60%); opacity:0; transition:opacity .3s; pointer-events:none; }
+  .spot:hover::before { opacity:1; }
+  .glass { background:rgba(255,255,255,.04); border:1px solid rgba(148,163,184,.16); backdrop-filter: blur(14px); }
+  .light .glass { background:rgba(255,255,255,.75); border-color:rgba(148,163,184,.3); }
+  #glow { position:fixed; width:380px; height:380px; border-radius:9999px; pointer-events:none; z-index:0; background:radial-gradient(circle, rgba(59,130,246,.14), transparent 65%); transform:translate(-50%,-50%); }
+  #progress { position:fixed; top:0; left:0; height:3px; z-index:100; background:linear-gradient(90deg,#2563eb,#38bdf8); width:0; }
+  .tab.active { background:#2563eb; color:#fff; border-color:#2563eb; }
+  .card-hide { display:none !important; }
+
+/* Light theme overrides */
+html.light body{background:#f8fafc;color:#0f172a}
+html.light .text-white{color:#0f172a}
+html.light .text-slate-200,html.light .text-slate-300{color:#1e293b}
+html.light .text-slate-400{color:#475569}
+html.light header .glass,html.light .glass{box-shadow:0 1px 3px rgba(15,23,42,.08)}
+html.light .text-emerald-300{color:#047857}
+html.light .text-sky-300{color:#0e7490}
+html.light .text-blue-400{color:#1d4ed8}
+html.light .chip{background:#eff6ff;color:#1d4ed8;border-color:#bfdbfe}
+html.light #modal>div{background:#fff}html.light #term,html.light #term span{color:#0f172a}
+html.light [class*="bg-slate-950/70"]{background:rgba(248,250,252,.85)}
+html.light .grid-bg{opacity:.6}
+/* Contrast + a11y */
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid #60a5fa;outline-offset:2px;border-radius:8px}
+.tab:not(.active):hover{background:rgba(59,130,246,.18)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body class="aurora bg-slate-950 text-slate-200 antialiased">
+<div id="progress"></div>
+<div id="glow"></div>
+<div class="grid-bg fixed inset-0 -z-10"></div>
+
+<!-- NAV -->
+<header class="fixed top-4 inset-x-0 z-50 px-4">
+  <div class="glass max-w-5xl mx-auto h-14 rounded-full px-4 sm:px-6 flex items-center justify-between shadow-lg shadow-black/20">
+    <a href="#home" class="flex items-center gap-2 font-bold">
+      <span class="w-8 h-8 rounded-full bg-blue-600 flex items-center justify-center text-white text-xs font-extrabold">PG</span>
+      <span class="hidden sm:inline">Prasad Gollu</span>
+    </a>
+    <nav class="hidden md:flex items-center gap-6 text-sm text-slate-400">
+      <a href="#about" class="hover:text-white transition">About</a>
+      <a href="#experience" class="hover:text-white transition">Experience</a>
+      <a href="#projects" class="hover:text-white transition">Projects</a>
+      <a href="#skills" class="hover:text-white transition">Skills</a>
+      <a href="#contact" class="hover:text-white transition">Contact</a>
+    </nav>
+    <div class="flex items-center gap-2">
+      <button id="theme" class="p-2 rounded-full glass hover:text-white text-slate-400 transition" aria-label="Toggle theme"><i data-lucide="sun" class="w-4 h-4"></i></button>
+    </div>
+  </div>
+</header>
+
+<main class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6">
+
+<!-- HERO -->
+<section id="home" class="pt-36 pb-20 grid lg:grid-cols-5 gap-10 items-center">
+  <div class="lg:col-span-3 space-y-6">
+    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full glass text-xs font-medium text-emerald-300">
+      <span class="relative flex h-2 w-2"><span class="animate-ping absolute h-full w-full rounded-full bg-emerald-400 opacity-75"></span><span class="relative rounded-full h-2 w-2 bg-emerald-500"></span></span>
+      Currently building AI use cases at Infosys
+    </div>
+    <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight leading-[1.05] text-white">
+      Hi, I'm Prasad.<br/>
+      I build <span class="gradient-text" id="typed">AI automation</span><span class="animate-blink text-sky-300">|</span>
+    </h1>
+    <p class="text-lg text-slate-400 max-w-xl leading-relaxed">
+      Python developer at <strong class="text-slate-200">Infosys since 2022</strong>, turning AI ideas into reliable backends, bots, and data products. Outside work, I build TrainBot, WhatsApp automations, a finance tracker, and a trading scanner.
+    </p>
+    <div class="flex flex-wrap gap-3 pt-1">
+      <a href="#projects" class="group inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-gradient-to-r from-blue-600 to-blue-500 text-white text-sm font-semibold shadow-lg shadow-blue-600/30 hover:scale-[1.03] transition">
+        See my work <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition"></i></a>
+      <a href="mailto:golluprasad97@gmail.com" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl glass text-sm font-semibold hover:bg-white/10 transition">
+        <i data-lucide="mail" class="w-4 h-4"></i> Get in touch</a>
+    </div>
+    <div class="flex items-center gap-4 text-slate-400 pt-2">
+      <a href="#" class="hover:text-white transition" aria-label="GitHub"><i data-lucide="github" class="w-5 h-5"></i></a>
+      <a href="#" class="hover:text-white transition" aria-label="LinkedIn"><i data-lucide="linkedin" class="w-5 h-5"></i></a>
+      <span class="text-xs flex items-center gap-1"><i data-lucide="map-pin" class="w-3.5 h-3.5"></i> Visakhapatnam, India</span>
+    </div>
+  </div>
+
+  <!-- Terminal card -->
+  <div class="lg:col-span-2 animate-float">
+    <div class="glass rounded-2xl overflow-hidden shadow-2xl shadow-black/30">
+      <div class="flex items-center gap-1.5 px-4 py-3 border-b border-white/10 bg-white/5">
+        <span class="w-3 h-3 rounded-full bg-red-400"></span><span class="w-3 h-3 rounded-full bg-yellow-400"></span><span class="w-3 h-3 rounded-full bg-green-400"></span>
+        <span class="ml-3 text-[11px] text-slate-400 font-mono">prasad@portfolio ~ whoami</span>
+      </div>
+      <pre id="term" class="p-5 text-[12.5px] leading-6 font-mono text-slate-300 min-h-[270px] whitespace-pre-wrap"></pre>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="reveal grid grid-cols-2 md:grid-cols-4 gap-4 pb-20">
+  <div class="glass rounded-2xl p-5 text-center"><div class="text-3xl font-extrabold gradient-text"><span data-count="4">0</span>+</div><div class="text-xs text-slate-400 mt-1">Years at Infosys</div></div>
+  <div class="glass rounded-2xl p-5 text-center"><div class="text-3xl font-extrabold gradient-text"><span data-count="4">0</span></div><div class="text-xs text-slate-400 mt-1">Personal projects</div></div>
+  <div class="glass rounded-2xl p-5 text-center"><div class="text-3xl font-extrabold gradient-text"><span data-count="3">0</span></div><div class="text-xs text-slate-400 mt-1">Languages spoken</div></div>
+  <div class="glass rounded-2xl p-5 text-center"><div class="text-3xl font-extrabold gradient-text"><span data-count="2">0</span></div><div class="text-xs text-slate-400 mt-1">Cisco certifications</div></div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="reveal pb-20 grid md:grid-cols-5 gap-8">
+  <div class="md:col-span-2">
+    <p class="text-xs font-bold uppercase tracking-widest text-blue-400">About</p>
+    <h2 class="text-3xl font-extrabold text-white mt-2">Practical AI, built for production.</h2>
+  </div>
+  <div class="md:col-span-3 text-slate-400 leading-relaxed space-y-4">
+    <p>I started with a Diploma in Computer Engineering, then completed a B.Tech in CSE at Pragati Engineering College, and joined Infosys in 2022. Since then, I have worked as a Python developer on AI use cases: APIs, automation pipelines, and LLM-powered workflows.</p>
+    <p>After hours, I build tools I actually use: a train tracking bot, WhatsApp automations, a money tracker, and a paper-trading scanner. I like fast feedback, clear logs, and small, testable steps.</p>
+    <div class="flex flex-wrap gap-2 pt-1">
+      <span class="text-xs px-3 py-1 rounded-full glass">🗣 Telugu</span><span class="text-xs px-3 py-1 rounded-full glass">🗣 English</span><span class="text-xs px-3 py-1 rounded-full glass">🗣 Hindi</span>
+      <span class="text-xs px-3 py-1 rounded-full glass">🏏 Cricket</span><span class="text-xs px-3 py-1 rounded-full glass">🏸 Badminton</span><span class="text-xs px-3 py-1 rounded-full glass">🎵 Music</span>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience" class="reveal pb-20">
+  <p class="text-xs font-bold uppercase tracking-widest text-blue-400">Experience</p>
+  <h2 class="text-3xl font-extrabold text-white mt-2 mb-8">Where I've worked</h2>
+  <div class="relative pl-8 border-l border-blue-500/30 space-y-8">
+    <div class="relative">
+      <span class="absolute -left-[41px] top-2 w-4 h-4 rounded-full bg-blue-600 ring-4 ring-blue-500/20"></span>
+      <div class="glass spot rounded-2xl p-6">
+        <div class="flex flex-wrap justify-between gap-2">
+          <div><h3 class="text-lg font-bold text-white">Python Developer, AI Use Cases</h3><p class="text-sky-300 text-sm font-semibold">Infosys Limited</p></div>
+          <span class="text-xs px-3 py-1 rounded-full glass h-fit text-emerald-300">2022 – Present</span>
+        </div>
+        <ul class="mt-4 space-y-2 text-sm text-slate-400">
+          <li class="flex gap-2"><i data-lucide="sparkles" class="w-4 h-4 text-blue-400 shrink-0 mt-0.5"></i>Develop Python services and automation for AI use cases.</li>
+          <li class="flex gap-2"><i data-lucide="sparkles" class="w-4 h-4 text-blue-400 shrink-0 mt-0.5"></i>Integrate LLM-based features into existing business workflows.</li>
+          <li class="flex gap-2"><i data-lucide="sparkles" class="w-4 h-4 text-blue-400 shrink-0 mt-0.5"></i>Work in Agile teams: code reviews, testing, and releases.</li>
+        </ul>
+        <!-- TODO: replace bullets with real achievements and numbers -->
+      </div>
+    </div>
+    <div class="relative">
+      <span class="absolute -left-[41px] top-2 w-4 h-4 rounded-full bg-slate-600 ring-4 ring-slate-600/20"></span>
+      <div class="glass rounded-2xl p-5">
+        <div class="flex flex-wrap justify-between gap-2"><h3 class="font-bold text-white">Admin &amp; CSE Moderator, Pragati Fast Updates</h3><span class="text-xs text-slate-400">Since 2021</span></div>
+        <p class="text-sm text-slate-400 mt-2">Lead the CSE department's official announcements, sharing college updates transparently with students.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects" class="reveal pb-20">
+  <p class="text-xs font-bold uppercase tracking-widest text-blue-400">Projects</p>
+  <h2 class="text-3xl font-extrabold text-white mt-2">Things I've built</h2>
+  <div class="flex flex-wrap gap-2 mt-6 mb-8" id="tabs">
+    <button class="tab active text-xs font-semibold px-4 py-1.5 rounded-full glass transition" data-f="all">All</button>
+    <button class="tab text-xs font-semibold px-4 py-1.5 rounded-full glass transition" data-f="ai">AI</button>
+    <button class="tab text-xs font-semibold px-4 py-1.5 rounded-full glass transition" data-f="bot">Bots</button>
+    <button class="tab text-xs font-semibold px-4 py-1.5 rounded-full glass transition" data-f="data">Data &amp; Finance</button>
+  </div>
+
+  <div class="grid md:grid-cols-2 gap-5" id="cards">
+    <!-- TrainBot -->
+    <article class="card cursor-pointer spot glass rounded-2xl p-6 hover:-translate-y-1 hover:border-blue-400/50 transition" data-id="trainbot" data-t="bot" tabindex="0" role="button" aria-label="Open trainbot details">
+      <div class="flex justify-between items-start">
+        <div class="w-11 h-11 rounded-xl bg-blue-600 flex items-center justify-center text-white"><i data-lucide="train-front" class="w-5 h-5"></i></div>
+        <span class="text-xs text-slate-400 flex items-center gap-1">Details <i data-lucide="arrow-up-right" class="w-4 h-4"></i></span>
+      </div>
+      <h3 class="text-xl font-bold text-white mt-4">TrainBot</h3>
+      <p class="text-sm text-slate-400 mt-2 leading-relaxed">A chatbot for live train status, ETAs, and PNR checks, with alerts when seats open up.</p>
+      <ul class="text-xs text-slate-400 mt-3 space-y-1"><li>• Live running status and delay updates</li><li>• Cached lookups for fast replies</li><li>• Push alerts on availability changes</li></ul>
+      <div class="flex flex-wrap gap-1.5 mt-4"><span class="chip">Python</span><span class="chip">FastAPI</span><span class="chip">Redis</span><span class="chip">Telegram</span></div>
+    </article>
+
+    <!-- WhatsApp -->
+    <article class="card cursor-pointer spot glass rounded-2xl p-6 hover:-translate-y-1 hover:border-blue-400/50 transition" data-id="whatsapp" data-t="ai bot" tabindex="0" role="button" aria-label="Open whatsapp details">
+      <div class="flex justify-between items-start">
+        <div class="w-11 h-11 rounded-xl bg-blue-600 flex items-center justify-center text-white"><i data-lucide="message-circle" class="w-5 h-5"></i></div>
+        <span class="text-xs text-slate-400 flex items-center gap-1">Details <i data-lucide="arrow-up-right" class="w-4 h-4"></i></span>
+      </div>
+      <h3 class="text-xl font-bold text-white mt-4">WhatsApp AI Automation</h3>
+      <p class="text-sm text-slate-400 mt-2 leading-relaxed">A webhook-driven assistant that answers messages with an LLM and sends scheduled updates.</p>
+      <ul class="text-xs text-slate-400 mt-3 space-y-1"><li>• Verified webhook pipeline</li><li>• Context-aware AI replies</li><li>• Scheduled reminders and reports</li></ul>
+      <div class="flex flex-wrap gap-1.5 mt-4"><span class="chip">Python</span><span class="chip">WhatsApp API</span><span class="chip">LLM</span><span class="chip">PostgreSQL</span></div>
+    </article>
+
+    <!-- Money Guardian -->
+    <article class="card cursor-pointer spot glass rounded-2xl p-6 hover:-translate-y-1 hover:border-blue-400/50 transition" data-id="money" data-t="ai data" tabindex="0" role="button" aria-label="Open money details">
+      <div class="flex justify-between items-start">
+        <div class="w-11 h-11 rounded-xl bg-blue-600 flex items-center justify-center text-white"><i data-lucide="shield-check" class="w-5 h-5"></i></div>
+        <span class="text-xs text-slate-400 flex items-center gap-1">Details <i data-lucide="arrow-up-right" class="w-4 h-4"></i></span>
+      </div>
+      <h3 class="text-xl font-bold text-white mt-4">Money Guardian</h3>
+      <p class="text-sm text-slate-400 mt-2 leading-relaxed">A personal finance app that categorizes spending, flags unusual expenses, and tracks subscriptions.</p>
+      <ul class="text-xs text-slate-400 mt-3 space-y-1"><li>• Auto-categorized transactions</li><li>• Overspending and anomaly alerts</li><li>• Recurring bill reminders</li></ul>
+      <div class="flex flex-wrap gap-1.5 mt-4"><span class="chip">Python</span><span class="chip">Next.js</span><span class="chip">ML</span><span class="chip">PostgreSQL</span></div>
+    </article>
+
+    <!-- Algo trading -->
+    <article class="card cursor-pointer spot glass rounded-2xl p-6 hover:-translate-y-1 hover:border-blue-400/50 transition" data-id="scanner" data-t="data bot" tabindex="0" role="button" aria-label="Open scanner details">
+      <div class="flex justify-between items-start">
+        <div class="w-11 h-11 rounded-xl bg-blue-600 flex items-center justify-center text-white"><i data-lucide="line-chart" class="w-5 h-5"></i></div>
+        <span class="text-xs text-slate-400 flex items-center gap-1">Details <i data-lucide="arrow-up-right" class="w-4 h-4"></i></span>
+      </div>
+      <h3 class="text-xl font-bold text-white mt-4">Paper-Trading Scanner</h3>
+      <p class="text-sm text-slate-400 mt-2 leading-relaxed">A daily scanner that uses an EMA200 trend filter and Bollinger Band scoring, with Telegram buy alerts and a Streamlit dashboard.</p>
+      <ul class="text-xs text-slate-400 mt-3 space-y-1"><li>• Cron job runs daily at 4:05 PM IST</li><li>• Telegram signal alerts</li><li>• 30+ days of data collected for evaluation</li></ul>
+      <div class="flex flex-wrap gap-1.5 mt-4"><span class="chip">Python</span><span class="chip">Streamlit</span><span class="chip">Cron</span><span class="chip">Telegram</span></div>
+    </article>
+
+    </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" class="reveal pb-20">
+  <p class="text-xs font-bold uppercase tracking-widest text-blue-400">Skills</p>
+  <h2 class="text-3xl font-extrabold text-white mt-2 mb-8">Toolbox</h2>
+  <div class="grid md:grid-cols-2 gap-5">
+    <div class="glass rounded-2xl p-6 space-y-4" id="bars"></div>
+    <div class="glass rounded-2xl p-6">
+      <h3 class="font-bold text-white mb-4 flex items-center gap-2"><i data-lucide="layers" class="w-4 h-4 text-sky-300"></i> Stack</h3>
+      <div class="flex flex-wrap gap-2 text-xs">
+        <span class="chip">FastAPI</span><span class="chip">Django</span><span class="chip">AsyncIO</span><span class="chip">LangChain</span><span class="chip">Redis</span><span class="chip">PostgreSQL</span><span class="chip">SQLite</span><span class="chip">Docker</span><span class="chip">Git</span><span class="chip">Streamlit</span><span class="chip">Next.js</span><span class="chip">Tailwind</span><span class="chip">Cisco CCNA</span>
+      </div>
+      <h3 class="font-bold text-white mt-6 mb-3 flex items-center gap-2"><i data-lucide="award" class="w-4 h-4 text-sky-300"></i> Education &amp; certs</h3>
+      <ul class="text-sm text-slate-400 space-y-2">
+        <li><strong class="text-slate-200">B.Tech CSE</strong> · Pragati Engineering College · 7.5 CGPA</li>
+        <li><strong class="text-slate-200">Diploma, Computer Engg</strong> · Smt. B. Seetha Polytechnic · 75%</li>
+        <li><strong class="text-slate-200">Cisco</strong> · CCNA and Cybersecurity certificates</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="reveal pb-24">
+  <div class="relative overflow-hidden rounded-3xl p-10 sm:p-14 bg-gradient-to-br from-slate-800 to-blue-900 border border-white/10 text-white shadow-2xl shadow-black/40">
+    <div class="absolute -right-10 -top-10 w-56 h-56 rounded-full bg-white/10 blur-2xl"></div>
+    <h2 class="text-3xl sm:text-4xl font-extrabold">Let's build something useful.</h2>
+    <p class="mt-3 text-white/80 max-w-lg">Open to Python, AI automation, and backend roles, or a quick chat about an idea.</p>
+    <div class="flex flex-wrap gap-3 mt-7">
+      <a href="mailto:golluprasad97@gmail.com" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white text-slate-900 font-semibold text-sm hover:scale-[1.03] transition"><i data-lucide="mail" class="w-4 h-4"></i> golluprasad97@gmail.com</a>
+      <a href="tel:+918790305807" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white/15 font-semibold text-sm hover:bg-white/25 transition"><i data-lucide="phone" class="w-4 h-4"></i> +91 8790305807</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="relative z-10 border-t border-white/10 py-8 pb-14 text-center text-xs text-slate-400">© 2026 Prasad Gollu · Built with Next.js, Tailwind CSS, and Vercel</footer>
+
+
+<div id="modal" class="fixed inset-0 z-[90] hidden items-center justify-center p-4 bg-black/70 backdrop-blur-sm" role="dialog" aria-modal="true">
+  <div class="glass bg-slate-900/95 w-full max-w-2xl max-h-[88vh] overflow-auto rounded-2xl shadow-2xl">
+    <div class="sticky top-0 flex items-center justify-between px-6 py-4 border-b border-white/10 bg-slate-900/95">
+      <div class="flex items-center gap-3"><div id="m-icon" class="w-10 h-10 rounded-xl bg-blue-600 flex items-center justify-center text-white"></div><h3 id="m-title" class="text-xl font-bold text-white"></h3></div>
+      <button id="m-close" class="p-2 rounded-full hover:bg-white/10 text-slate-400" aria-label="Close"><i data-lucide="x" class="w-5 h-5"></i></button>
+    </div>
+    <div class="p-6 space-y-6 text-sm text-slate-400">
+      <p id="m-desc" class="text-base leading-relaxed"></p>
+      <div><h4 class="font-semibold text-white mb-2">Key features</h4><ul id="m-feat" class="space-y-1.5"></ul></div>
+      <div><h4 class="font-semibold text-white mb-2">How it works</h4><ol id="m-flow" class="space-y-1.5 list-decimal list-inside"></ol></div>
+      <div><h4 class="font-semibold text-white mb-2">Tech stack</h4><div id="m-tech" class="flex flex-wrap gap-1.5"></div></div>
+      <div class="flex flex-wrap gap-3 pt-2 border-t border-white/10">
+        <a id="m-code" href="#" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-blue-600 text-white text-sm font-semibold hover:bg-blue-500 transition"><i data-lucide="github" class="w-4 h-4"></i> View source code</a>
+        <span id="m-note" class="text-xs self-center"></span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Marquee strip -->
+<div class="fixed bottom-0 inset-x-0 z-40 hidden md:block overflow-hidden bg-slate-950/70 backdrop-blur border-t border-white/5 py-1.5 text-[11px] text-slate-400 font-mono">
+  <div class="flex gap-10 whitespace-nowrap animate-marquee w-max">
+    <span>Python</span><span>FastAPI</span><span>LLMs</span><span>WhatsApp API</span><span>Redis</span><span>Docker</span><span>Streamlit</span><span>PostgreSQL</span><span>Next.js</span>
+    <span>Python</span><span>FastAPI</span><span>LLMs</span><span>WhatsApp API</span><span>Redis</span><span>Docker</span><span>Streamlit</span><span>PostgreSQL</span><span>Next.js</span>
+  </div>
+</div>
+
+<style>.chip{font-size:11px;font-weight:500;padding:2px 10px;border-radius:9999px;background:rgba(59,130,246,.14);color:#93c5fd;border:1px solid rgba(59,130,246,.25)}</style>
+
+<script>
+lucide.createIcons();
+
+// Typewriter
+const words = ['AI automation','Python backends','WhatsApp bots','data products'];
+let wi=0, ci=0, del=false; const typed=document.getElementById('typed');
+(function tick(){ const w=words[wi]; typed.textContent = w.slice(0, ci += del?-1:1);
+  let d = del?40:80; if(!del && ci===w.length){del=true;d=1400} else if(del && ci===0){del=false;wi=(wi+1)%words.length;d=300}
+  setTimeout(tick,d); })();
+
+// Terminal typing
+const lines = [
+ ['$ whoami','text-emerald-300'],['prasad.gollu — python developer','text-slate-300'],
+ ['$ cat role.txt','text-emerald-300'],['AI use cases @ Infosys (2022 → now)','text-slate-300'],
+ ['$ ls projects/','text-emerald-300'],['trainbot/  whatsapp-ai/  money-guardian/','text-sky-300'],['trading-scanner/','text-sky-300'],
+ ['$ python build.py --ship','text-emerald-300'],['✓ all systems running','text-sky-300']];
+const term=document.getElementById('term'); let li=0;
+(function nextLine(){ if(li>=lines.length) return;
+  const [t,c]=lines[li++]; const s=document.createElement('span'); s.className=c; term.appendChild(s); let i=0;
+  (function ch(){ s.textContent=t.slice(0,++i); if(i<t.length) setTimeout(ch,22); else { term.appendChild(document.createTextNode('\n')); setTimeout(nextLine,260);} })();
+})();
+
+// Skill bars
+const skills=[['Python',92],['FastAPI / Django',82],['LLM & AI integration',80],['SQL / PostgreSQL',78],['Docker & DevOps',68],['React / Next.js',62]];
+const bars=document.getElementById('bars');
+bars.innerHTML='<h3 class="font-bold text-white flex items-center gap-2"><i data-lucide="gauge" class="w-4 h-4 text-sky-300"></i> Proficiency</h3>'+
+ skills.map(([n,v])=>`<div><div class="flex justify-between text-xs text-slate-400 mb-1"><span>${n}</span><span>${v}%</span></div><div class="h-2 rounded-full bg-white/10 overflow-hidden"><div class="bar h-full rounded-full bg-gradient-to-r from-blue-600 to-sky-400 transition-all duration-1000" style="width:0" data-w="${v}"></div></div></div>`).join('');
+lucide.createIcons();
+
+// Reveal + counters + bars
+const io=new IntersectionObserver(es=>es.forEach(e=>{ if(!e.isIntersecting) return; e.target.classList.add('show');
+  e.target.querySelectorAll('.bar').forEach(b=>b.style.width=b.dataset.w+'%');
+  e.target.querySelectorAll('[data-count]').forEach(el=>{ const t=+el.dataset.count; let n=0; const id=setInterval(()=>{ el.textContent=++n; if(n>=t) clearInterval(id)},180); el.removeAttribute('data-count'); });
+  io.unobserve(e.target)}),{threshold:.15});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+// Spotlight + cursor glow + scroll progress
+document.querySelectorAll('.spot').forEach(el=>el.addEventListener('mousemove',e=>{const r=el.getBoundingClientRect(); el.style.setProperty('--x',(e.clientX-r.left)+'px'); el.style.setProperty('--y',(e.clientY-r.top)+'px')}));
+const glow=document.getElementById('glow'); addEventListener('mousemove',e=>{glow.style.left=e.clientX+'px'; glow.style.top=e.clientY+'px'});
+addEventListener('scroll',()=>{document.getElementById('progress').style.width=(scrollY/(document.body.scrollHeight-innerHeight)*100)+'%'});
+
+// Project filter
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active')); b.classList.add('active');
+  document.querySelectorAll('.card').forEach(c=>c.classList.toggle('card-hide', b.dataset.f!=='all' && !c.dataset.t.split(' ').includes(b.dataset.f)));
+}));
+
+// Theme toggle
+document.getElementById('theme').onclick=()=>{ const h=document.documentElement; const dark=h.classList.toggle('dark'); h.classList.toggle('light',!dark);
+  document.body.classList.toggle('bg-slate-950',dark); };
+
+
+const P={
+ trainbot:{t:'TrainBot',i:'train-front',d:'A chatbot that gives live train status, ETAs, and PNR checks, and alerts you when seats open up.',
+  f:['Live running status and delay updates','Station-wise ETA queries','PNR status checks','Push alerts on seat availability changes'],
+  w:['User sends a train number or PNR to the bot','Backend fetches and parses the latest status','Redis cache serves repeated lookups quickly','Alerts are pushed when availability changes'],
+  k:['Python','FastAPI','Redis','Telegram','AsyncIO'],g:''},
+ whatsapp:{t:'WhatsApp AI Automation',i:'message-circle',d:'A webhook-driven assistant that answers WhatsApp messages with an LLM and sends scheduled updates.',
+  f:['Verified webhook pipeline','Context-aware AI replies','Scheduled reminders and reports','Message history stored in PostgreSQL'],
+  w:['WhatsApp Cloud API sends an incoming message to the webhook','Signature is verified and the message is queued','LLM generates a reply using conversation context','Reply is sent back; scheduled jobs send reminders'],
+  k:['Python','WhatsApp Cloud API','LLM','PostgreSQL','FastAPI'],g:''},
+ money:{t:'Money Guardian',i:'shield-check',d:'A personal finance app that categorizes spending, flags unusual expenses, and tracks subscriptions.',
+  f:['Auto-categorized transactions','Overspending and anomaly alerts','Recurring bill reminders','Monthly spending overview'],
+  w:['Transactions are added manually or imported','A classifier assigns a category to each one','Spending is compared with the historical baseline','Unusual spikes and upcoming bills trigger alerts'],
+  k:['Python','Next.js','ML','PostgreSQL','Tailwind CSS'],g:''},
+ scanner:{t:'Paper-Trading Scanner',i:'line-chart',d:'A daily scanner that uses an EMA200 trend filter and Bollinger Band scoring, with Telegram buy alerts and a Streamlit dashboard.',
+  f:['EMA200 trend filter','Bollinger Band distance scoring','Telegram signal alerts','Streamlit dashboard on port 8501'],
+  w:['Cron job runs daily at 4:05 PM IST','Scanner scores each stock on trend and band distance','Buy signals are sent to Telegram','Results are logged for 30+ days of evaluation'],
+  k:['Python','Streamlit','Cron','Telegram'],g:''}
+};
+const modal=document.getElementById('modal');
+function openProject(id){const p=P[id]; if(!p) return;
+  document.getElementById('m-title').textContent=p.t; document.getElementById('m-desc').textContent=p.d;
+  document.getElementById('m-icon').innerHTML='<i data-lucide="'+p.i+'" class="w-5 h-5"></i>';
+  document.getElementById('m-feat').innerHTML=p.f.map(x=>'<li class="flex gap-2"><i data-lucide="check" class="w-4 h-4 text-sky-300 shrink-0 mt-0.5"></i>'+x+'</li>').join('');
+  document.getElementById('m-flow').innerHTML=p.w.map(x=>'<li>'+x+'</li>').join('');
+  document.getElementById('m-tech').innerHTML=p.k.map(x=>'<span class="chip">'+x+'</span>').join('');
+  const a=document.getElementById('m-code'), n=document.getElementById('m-note');
+  if(p.g){a.href=p.g;a.classList.remove('opacity-50','pointer-events-none');n.textContent=''}
+  else{a.href='#';a.classList.add('opacity-50','pointer-events-none');n.textContent='Repository link coming soon'}
+  lucide.createIcons(); modal.classList.remove('hidden'); modal.classList.add('flex'); document.body.style.overflow='hidden';}
+function closeProject(){modal.classList.add('hidden'); modal.classList.remove('flex'); document.body.style.overflow='';}
+document.querySelectorAll('.card').forEach(c=>{c.addEventListener('click',()=>openProject(c.dataset.id)); c.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openProject(c.dataset.id)}})});
+document.getElementById('m-close').onclick=closeProject; modal.onclick=e=>{if(e.target===modal)closeProject()};
+addEventListener('keydown',e=>{if(e.key==='Escape')closeProject()});
+
+</script>
+</body>
+</html>
