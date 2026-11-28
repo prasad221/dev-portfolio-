@@ -24,9 +24,14 @@
   .stack { font-size: 9pt; color: #4b5563; }
   .skills p { margin-bottom: 3pt; }
   .skills b { display: inline-block; min-width: 104pt; color: #0f172a; }
+  .bar { position: fixed; top: 12px; right: 12px; display: flex; gap: 8px; z-index: 10; }
+  .bar button, .bar a { font: 600 13px Helvetica, Arial, sans-serif; padding: 9px 16px; border-radius: 8px; border: 1px solid #0f172a; background: #0f172a; color: #fff; cursor: pointer; text-decoration: none; }
+  .bar a { background: #fff; color: #0f172a; }
+  @media print { .bar { display: none !important; } }
 </style>
 </head>
 <body>
+<div class="bar"><button onclick="window.print()">Save as PDF</button><a href="../index.html" onclick="if(history.length>1){history.back();return false}">Back</a></div>
 
 <header>
   <h1>Prasad Gollu</h1>

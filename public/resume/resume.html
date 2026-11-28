@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Prasad Gollu - Resume</title>
+<style>
+  @page { size: A4; margin: 14mm 15mm; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: Helvetica, Arial, sans-serif; font-size: 10pt; line-height: 1.42; color: #1a1a1a; }
+  h1 { font-size: 24pt; font-weight: 700; letter-spacing: -0.3pt; color: #0f172a; }
+  .role { font-size: 11.5pt; color: #1d4ed8; font-weight: 600; margin-top: 1pt; }
+  .contact { margin-top: 5pt; font-size: 9.2pt; color: #374151; }
+  .contact span + span::before { content: "\00B7"; margin: 0 7pt; color: #9ca3af; }
+  header { padding-bottom: 8pt; border-bottom: 2pt solid #0f172a; }
+  h2 { font-size: 9.5pt; font-weight: 700; letter-spacing: 1.4pt; text-transform: uppercase; color: #0f172a; margin: 12pt 0 5pt; padding-bottom: 2pt; border-bottom: 0.6pt solid #cbd5e1; }
+  p { margin-bottom: 2pt; }
+  .row { display: flex; justify-content: space-between; align-items: baseline; gap: 12pt; }
+  .row .when { font-size: 9pt; color: #4b5563; white-space: nowrap; }
+  .title { font-weight: 700; }
+  .org { color: #374151; }
+  ul { margin: 3pt 0 0 14pt; }
+  li { margin-bottom: 2pt; padding-left: 1pt; }
+  .item { margin-bottom: 7pt; page-break-inside: avoid; }
+  .stack { font-size: 9pt; color: #4b5563; }
+  .skills p { margin-bottom: 3pt; }
+  .skills b { display: inline-block; min-width: 104pt; color: #0f172a; }
+  .bar { position: fixed; top: 12px; right: 12px; display: flex; gap: 8px; z-index: 10; }
+  .bar button, .bar a { font: 600 13px Helvetica, Arial, sans-serif; padding: 9px 16px; border-radius: 8px; border: 1px solid #0f172a; background: #0f172a; color: #fff; cursor: pointer; text-decoration: none; }
+  .bar a { background: #fff; color: #0f172a; }
+  @media print { .bar { display: none !important; } }
+</style>
+</head>
+<body>
+<div class="bar"><button onclick="window.print()">Save as PDF</button><a href="../index.html" onclick="if(history.length>1){history.back();return false}">Back</a></div>
+
+<header>
+  <h1>Prasad Gollu</h1>
+  <div class="role">Python Developer, AI Use Cases</div>
+  <div class="contact">
+    <span>Visakhapatnam, India</span><span>+91 87903 05807</span><span>golluprasad97@gmail.com</span><span>github.com/prasad221</span>
+  </div>
+</header>
+
+<h2>Summary</h2>
+<p>Python developer with four years at Infosys (2022 to present), working on AI use cases: APIs, automation pipelines, and LLM-powered workflows. Builds and ships personal projects end to end, including Telegram and WhatsApp bots, a retrieval-memory chat assistant, and a trading scanner.</p>
+
+<h2>Experience</h2>
+<div class="item">
+  <div class="row"><div><span class="title">Python Developer, AI Use Cases</span> <span class="org">&middot; Infosys Limited</span></div><span class="when">2022 &ndash; Present</span></div>
+  <!-- TODO: replace with real achievements and numbers (problem, solution, measurable result). -->
+  <ul>
+    <li>Build and maintain Python services and automation for AI use cases.</li>
+    <li>Integrate LLM-based features into existing business workflows.</li>
+    <li>Work in Agile teams: code reviews, testing, and releases.</li>
+  </ul>
+</div>
+
+<h2>Projects</h2>
+<div class="item">
+  <div class="row"><div><span class="title">WhatsApp AI Bot</span> <span class="org">&middot; private repository</span></div><span class="when stack">Node.js, Flask, Groq, ChromaDB, Redis</span></div>
+  <ul>
+    <li>Built a WhatsApp assistant that replies in the owner's style using an LLM, with retrieval memory (ChromaDB) and a style scorer.</li>
+    <li>Added voice-note transcription (Whisper), spoken replies (gTTS), image handling, and a scheduler for status updates and backups.</li>
+  </ul>
+</div>
+<div class="item">
+  <div class="row"><div><span class="title">TrainBot</span> <span class="org">&middot; github.com/prasad221/trainbot</span></div><span class="when stack">Python, Telegram Bot API, systemd</span></div>
+  <ul>
+    <li>Built a Telegram bot that checks IRCTC seat availability for any route, train, class, and quota sent in free-form text.</li>
+    <li>Runs availability checks concurrently with a thread pool, and sends alerts only when seat or RAC status changes. Deployed as a systemd service.</li>
+  </ul>
+</div>
+<div class="item">
+  <div class="row"><div><span class="title">Paper-Trading Scanner</span> <span class="org">&middot; github.com/prasad221/paper-trading-scanner</span></div><span class="when stack">Python, pandas, yfinance, Streamlit</span></div>
+  <ul>
+    <li>Built a daily scanner that scores stocks with an EMA200 trend filter and Bollinger Band distance, logs paper trades, and sends buy signals to Telegram.</li>
+    <li>Implemented EMA, RSI, MACD, Bollinger, and ATR indicators, backtesting, and a Streamlit dashboard. Scheduled with cron after market close.</li>
+  </ul>
+</div>
+
+<h2>Skills</h2>
+<div class="skills">
+  <p><b>Languages</b>Python, SQL, JavaScript, Java, C, Kotlin (basic)</p>
+  <p><b>AI &amp; Data</b>LLM APIs (Groq), ChromaDB, Whisper, PyTorch, pandas</p>
+  <p><b>Backend &amp; Tools</b>Flask, Node.js, Redis, Streamlit, Git, Cron, systemd, Telegram Bot API</p>
+  <p><b>Networking</b>Cisco Networking Academy (CCNA, Cybersecurity)</p>
+</div>
+
+<h2>Education</h2>
+<div class="item" style="margin-bottom:4pt">
+  <div class="row"><div><span class="title">B.Tech, Computer Science and Engineering</span> <span class="org">&middot; Pragati Engineering College</span></div><span class="when">2019 &ndash; 2022</span></div>
+  <p class="stack">CGPA 7.5</p>
+</div>
+<div class="item">
+  <div class="row"><div><span class="title">Diploma, Computer Engineering</span> <span class="org">&middot; Smt. B. Seetha Polytechnic</span></div><span class="when">2016 &ndash; 2019</span></div>
+  <p class="stack">75%</p>
+</div>
+
+<h2>Certifications &amp; Leadership</h2>
+<ul style="margin-top:0">
+  <li><b>Cisco Networking Academy:</b> CCNA and Cybersecurity certificates.</li>
+  <li><b>Admin and CSE Moderator, Pragati Fast Updates (2021 &ndash; ):</b> led official department announcements, sharing college updates transparently with students.</li>
+  <li><b>Languages:</b> Telugu (native), English (full professional), Hindi (professional working).</li>
+</ul>
+
+</body>
+</html>
